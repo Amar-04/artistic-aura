@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import GalleryGrid from "@/components/GalleryGrid";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import blackwork1 from "@assets/generated_images/Blackwork_traditional_tattoo_design_bb9f6e2c.png";
 import blackwork2 from "@assets/generated_images/Blackwork_mandala_tattoo_art_9245f8fa.png";
 import realism1 from "@assets/generated_images/Realistic_portrait_tattoo_piece_2a21716a.png";
@@ -40,6 +41,23 @@ export default function Tattoos() {
             </p>
           </div>
           <GalleryGrid items={galleryItems} />
+          
+          <div className="mt-20 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight" data-testid="text-cta-title">
+              Love What You See?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Let's make your tattoo vision a reality. Book a consultation with our expert artists today.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" variant="default" asChild data-testid="button-book-now-cta">
+                <a href="/contact">Book Now</a>
+              </Button>
+              <Button size="lg" variant="outline" asChild data-testid="button-meet-artists-cta">
+                <a href="/artists">Meet Our Artists</a>
+              </Button>
+            </div>
+          </div>
         </div>
       </main>
       <Footer />
