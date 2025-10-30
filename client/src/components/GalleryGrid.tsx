@@ -30,7 +30,7 @@ export default function GalleryGrid({ items }: GalleryGridProps) {
 
   return (
     <div>
-      <div className="mb-12 flex flex-wrap gap-3 justify-center sticky top-20 bg-background/95 backdrop-blur-sm py-6 z-40">
+      <div className="mb-12 flex flex-wrap gap-3 justify-center sticky top-16 bg-background/95 backdrop-blur-sm py-6 z-40">
         {categories.map((category) => (
           <Button
             key={category}
