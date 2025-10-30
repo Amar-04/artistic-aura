@@ -10,21 +10,28 @@ export default function Contact() {
       <main className="pt-24 pb-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" data-testid="text-page-title">
+            <h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" 
+              data-testid="text-page-title"
+              style={{ animation: 'fadeInDown 0.8s ease-out backwards' }}
+            >
               Get In Touch
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p 
+              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+            >
               Ready to start your tattoo journey? Reach out to us and let's bring your vision to life
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-            <div>
+            <div style={{ animation: 'slideInLeft 0.8s ease-out 0.3s backwards' }}>
               <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
               <ContactForm />
             </div>
 
-            <div>
+            <div style={{ animation: 'slideInRight 0.8s ease-out 0.3s backwards' }}>
               <h2 className="text-2xl font-bold mb-6">Visit Our Studio</h2>
               
               <div className="space-y-6 mb-8">
@@ -99,6 +106,51 @@ export default function Contact() {
         </div>
       </main>
       <Footer />
+      <style>{`
+        @keyframes fadeInDown {
+          from {
+            opacity: 0;
+            transform: translateY(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes slideInRight {
+          from {
+            opacity: 0;
+            transform: translateX(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }

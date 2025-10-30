@@ -7,15 +7,21 @@ export default function AboutSection() {
     <section className="py-20 md:py-32 px-4 bg-background">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="order-2 lg:order-1">
+          <div 
+            className="order-2 lg:order-1"
+            style={{ animation: 'slideInLeft 0.8s ease-out backwards' }}
+          >
             <img
               src={studioImage}
               alt="Artistic Aura tattoo studio interior with professional workspace"
-              className="w-full h-auto rounded-lg"
+              className="w-full h-auto rounded-lg transition-transform duration-500 hover:scale-105"
               data-testid="img-studio"
             />
           </div>
-          <div className="order-1 lg:order-2">
+          <div 
+            className="order-1 lg:order-2"
+            style={{ animation: 'slideInRight 0.8s ease-out backwards' }}
+          >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 tracking-tight" data-testid="text-about-title">
               Where Art Meets Skin
             </h2>
@@ -30,12 +36,35 @@ export default function AboutSection() {
                 Step into our minimalist studio space where creativity flows and professionalism is paramount. We're not just creating tattoos—we're crafting experiences that last a lifetime.
               </p>
             </div>
-            <Button size="lg" variant="default" className="mt-8" asChild data-testid="button-meet-artists">
+            <Button size="lg" variant="default" className="mt-8 transition-all duration-300" asChild data-testid="button-meet-artists">
               <Link href="/artists">Meet Our Artists</Link>
             </Button>
           </div>
         </div>
       </div>
+      <style>{`
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes slideInRight {
+          from {
+            opacity: 0;
+            transform: translateX(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
     </section>
   );
 }

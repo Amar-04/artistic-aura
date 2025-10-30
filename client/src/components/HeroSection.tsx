@@ -16,17 +16,24 @@ export default function HeroSection() {
         <h1
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight"
           data-testid="text-hero-title"
+          style={{ animation: 'heroFadeIn 1s ease-out backwards' }}
         >
           Ink Your Aura
         </h1>
-        <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-light">
+        <p 
+          className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-light"
+          style={{ animation: 'heroFadeIn 1s ease-out 0.3s backwards' }}
+        >
           Premium tattoo artistry where vision meets precision
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div 
+          className="flex flex-col sm:flex-row gap-4 justify-center"
+          style={{ animation: 'heroFadeIn 1s ease-out 0.6s backwards' }}
+        >
           <Button
             size="lg"
             variant="default"
-            className="bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20"
+            className="bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20 transition-all duration-300"
             asChild
             data-testid="button-book-session-hero"
           >
@@ -35,7 +42,7 @@ export default function HeroSection() {
           <Button
             size="lg"
             variant="outline"
-            className="bg-white/5 backdrop-blur-md border-white/30 text-white hover:bg-white/15"
+            className="bg-white/5 backdrop-blur-md border-white/30 text-white hover:bg-white/15 transition-all duration-300"
             asChild
             data-testid="button-view-gallery"
           >
@@ -43,6 +50,18 @@ export default function HeroSection() {
           </Button>
         </div>
       </div>
+      <style>{`
+        @keyframes heroFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </section>
   );
 }

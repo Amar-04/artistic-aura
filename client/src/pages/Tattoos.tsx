@@ -33,27 +33,44 @@ export default function Tattoos() {
       <main className="pt-24 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" data-testid="text-page-title">
+            <h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" 
+              data-testid="text-page-title"
+              style={{ animation: 'fadeInDown 0.8s ease-out backwards' }}
+            >
               Our Portfolio
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p 
+              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+            >
               Explore our diverse collection of tattoo artistry across multiple styles and techniques
             </p>
           </div>
           <GalleryGrid items={galleryItems} />
           
           <div className="mt-20 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight" data-testid="text-cta-title">
+            <h2 
+              className="text-3xl md:text-4xl font-bold mb-4 tracking-tight" 
+              data-testid="text-cta-title"
+              style={{ animation: 'fadeInUp 0.8s ease-out backwards' }}
+            >
               Love What You See?
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            <p 
+              className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto"
+              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+            >
               Let's make your tattoo vision a reality. Book a consultation with our expert artists today.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="default" asChild data-testid="button-book-now-cta">
+            <div 
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              style={{ animation: 'fadeInUp 0.8s ease-out 0.4s backwards' }}
+            >
+              <Button size="lg" variant="default" className="transition-all duration-300" asChild data-testid="button-book-now-cta">
                 <a href="/contact">Book Now</a>
               </Button>
-              <Button size="lg" variant="outline" asChild data-testid="button-meet-artists-cta">
+              <Button size="lg" variant="outline" className="transition-all duration-300" asChild data-testid="button-meet-artists-cta">
                 <a href="/artists">Meet Our Artists</a>
               </Button>
             </div>
@@ -61,6 +78,29 @@ export default function Tattoos() {
         </div>
       </main>
       <Footer />
+      <style>{`
+        @keyframes fadeInDown {
+          from {
+            opacity: 0;
+            transform: translateY(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }
