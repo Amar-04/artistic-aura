@@ -32,10 +32,17 @@ export default function Artists() {
       <main className="pt-24 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" data-testid="text-page-title">
+            <h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" 
+              data-testid="text-page-title"
+              style={{ animation: 'fadeInDown 0.8s ease-out backwards' }}
+            >
               Meet Our Artists
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p 
+              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+            >
               Expert tattoo artists with diverse specialties and years of experience creating exceptional permanent art
             </p>
           </div>
@@ -44,7 +51,7 @@ export default function Artists() {
               <div
                 key={artist.name}
                 style={{
-                  animation: `fadeIn 0.6s ease-out ${index * 0.15}s backwards`,
+                  animation: `fadeInScale 0.7s ease-out ${0.4 + index * 0.2}s backwards`,
                 }}
               >
                 <ArtistCard {...artist} />
@@ -53,7 +60,18 @@ export default function Artists() {
           </div>
         </div>
         <style>{`
-          @keyframes fadeIn {
+          @keyframes fadeInDown {
+            from {
+              opacity: 0;
+              transform: translateY(-30px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          
+          @keyframes fadeInUp {
             from {
               opacity: 0;
               transform: translateY(20px);
@@ -61,6 +79,17 @@ export default function Artists() {
             to {
               opacity: 1;
               transform: translateY(0);
+            }
+          }
+          
+          @keyframes fadeInScale {
+            from {
+              opacity: 0;
+              transform: translateY(30px) scale(0.95);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0) scale(1);
             }
           }
         `}</style>
