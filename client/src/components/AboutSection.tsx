@@ -1,15 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useInView } from "@/hooks/use-in-view";
 import studioImage from "@assets/generated_images/Tattoo_studio_interior_photo_bf86f81e.png";
 
 export default function AboutSection() {
+  const imageSection = useInView({ threshold: 0.2 });
+  const contentSection = useInView({ threshold: 0.2 });
+
   return (
     <section className="py-20 md:py-32 px-4 bg-background">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div 
-            className="order-2 lg:order-1"
-            style={{ animation: 'slideInLeft 0.8s ease-out backwards' }}
+            ref={imageSection.ref}
+            className={`order-2 lg:order-1 transition-all duration-1000 ${
+              imageSection.isInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
+            }`}
           >
             <img
               src={studioImage}
@@ -19,8 +25,10 @@ export default function AboutSection() {
             />
           </div>
           <div 
-            className="order-1 lg:order-2"
-            style={{ animation: 'slideInRight 0.8s ease-out backwards' }}
+            ref={contentSection.ref}
+            className={`order-1 lg:order-2 transition-all duration-1000 ${
+              contentSection.isInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
+            }`}
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 tracking-tight" data-testid="text-about-title">
               Where Art Meets Skin
@@ -42,29 +50,6 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
-      <style>{`
-        @keyframes slideInLeft {
-          from {
-            opacity: 0;
-            transform: translateX(-50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        
-        @keyframes slideInRight {
-          from {
-            opacity: 0;
-            transform: translateX(50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }

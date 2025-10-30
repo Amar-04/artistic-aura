@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import GalleryGrid from "@/components/GalleryGrid";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { useInView } from "@/hooks/use-in-view";
 import blackwork1 from "@assets/generated_images/Blackwork_traditional_tattoo_design_bb9f6e2c.png";
 import blackwork2 from "@assets/generated_images/Blackwork_mandala_tattoo_art_9245f8fa.png";
 import realism1 from "@assets/generated_images/Realistic_portrait_tattoo_piece_2a21716a.png";
@@ -12,6 +13,8 @@ import abstract1 from "@assets/generated_images/Abstract_watercolor_tattoo_style
 import abstract2 from "@assets/generated_images/Abstract_geometric_composition_tattoo_ce648dc1.png";
 
 export default function Tattoos() {
+  const heading = useInView({ threshold: 0.3 });
+  const cta = useInView({ threshold: 0.3 });
   const galleryItems = [
     { id: '1', image: blackwork1, category: 'Blackwork', alt: 'Traditional blackwork tattoo with bold lines' },
     { id: '2', image: blackwork2, category: 'Blackwork', alt: 'Intricate mandala blackwork design' },
@@ -32,40 +35,45 @@ export default function Tattoos() {
       <Navigation />
       <main className="pt-24 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div ref={heading.ref} className="text-center mb-12">
             <h1 
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" 
+              className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight transition-all duration-1000 ${
+                heading.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
+              }`}
               data-testid="text-page-title"
-              style={{ animation: 'fadeInDown 0.8s ease-out backwards' }}
             >
               Our Portfolio
             </h1>
             <p 
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
-              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+              className={`text-lg text-muted-foreground max-w-2xl mx-auto transition-all duration-1000 delay-200 ${
+                heading.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
             >
               Explore our diverse collection of tattoo artistry across multiple styles and techniques
             </p>
           </div>
           <GalleryGrid items={galleryItems} />
           
-          <div className="mt-20 text-center">
+          <div ref={cta.ref} className="mt-20 text-center">
             <h2 
-              className="text-3xl md:text-4xl font-bold mb-4 tracking-tight" 
+              className={`text-3xl md:text-4xl font-bold mb-4 tracking-tight transition-all duration-1000 ${
+                cta.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
               data-testid="text-cta-title"
-              style={{ animation: 'fadeInUp 0.8s ease-out backwards' }}
             >
               Love What You See?
             </h2>
             <p 
-              className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto"
-              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+              className={`text-lg text-muted-foreground mb-8 max-w-2xl mx-auto transition-all duration-1000 delay-200 ${
+                cta.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
             >
               Let's make your tattoo vision a reality. Book a consultation with our expert artists today.
             </p>
             <div 
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-              style={{ animation: 'fadeInUp 0.8s ease-out 0.4s backwards' }}
+              className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-1000 delay-300 ${
+                cta.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
             >
               <Button size="lg" variant="default" className="transition-all duration-300" asChild data-testid="button-book-now-cta">
                 <a href="/contact">Book Now</a>
@@ -78,29 +86,6 @@ export default function Tattoos() {
         </div>
       </main>
       <Footer />
-      <style>{`
-        @keyframes fadeInDown {
-          from {
-            opacity: 0;
-            transform: translateY(-30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 }

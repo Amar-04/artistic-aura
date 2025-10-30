@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import ArtistCard from "@/components/ArtistCard";
 import Footer from "@/components/Footer";
+import { useInView } from "@/hooks/use-in-view";
 import artist1 from "@assets/generated_images/Female_tattoo_artist_portrait_d8064f84.png";
 import artist2 from "@assets/generated_images/Male_tattoo_artist_portrait_d2ffaddd.png";
 import blackwork1 from "@assets/generated_images/Blackwork_traditional_tattoo_design_bb9f6e2c.png";
@@ -9,6 +10,10 @@ import realism1 from "@assets/generated_images/Realistic_portrait_tattoo_piece_2
 import realism2 from "@assets/generated_images/Realistic_wolf_tattoo_design_516e3955.png";
 
 export default function Artists() {
+  const heading = useInView({ threshold: 0.3 });
+  const artist1View = useInView({ threshold: 0.2 });
+  const artist2View = useInView({ threshold: 0.2 });
+
   const artists = [
     {
       name: "Sarah Chen",
@@ -16,6 +21,7 @@ export default function Artists() {
       bio: "With 8 years of experience, Sarah specializes in bold blackwork and intricate geometric designs that push creative boundaries.",
       image: artist1,
       portfolioImages: [blackwork1, blackwork2, realism1],
+      viewRef: artist1View,
     },
     {
       name: "Marcus Rivera",
@@ -23,6 +29,7 @@ export default function Artists() {
       bio: "Marcus brings portraits to life with incredible detail and depth. His hyperrealistic approach has earned recognition worldwide.",
       image: artist2,
       portfolioImages: [realism1, realism2, blackwork1],
+      viewRef: artist2View,
     },
   ];
 
@@ -31,17 +38,19 @@ export default function Artists() {
       <Navigation />
       <main className="pt-24 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div ref={heading.ref} className="text-center mb-16">
             <h1 
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight" 
+              className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight transition-all duration-1000 ${
+                heading.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
+              }`}
               data-testid="text-page-title"
-              style={{ animation: 'fadeInDown 0.8s ease-out backwards' }}
             >
               Meet Our Artists
             </h1>
             <p 
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
-              style={{ animation: 'fadeInUp 0.8s ease-out 0.2s backwards' }}
+              className={`text-lg text-muted-foreground max-w-2xl mx-auto transition-all duration-1000 delay-200 ${
+                heading.isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
             >
               Expert tattoo artists with diverse specialties and years of experience creating exceptional permanent art
             </p>
@@ -50,49 +59,25 @@ export default function Artists() {
             {artists.map((artist, index) => (
               <div
                 key={artist.name}
-                style={{
-                  animation: `fadeInScale 0.7s ease-out ${0.4 + index * 0.2}s backwards`,
-                }}
+                ref={artist.viewRef.ref}
+                className={`transition-all duration-700 ${
+                  artist.viewRef.isInView 
+                    ? 'opacity-100 translate-y-0 scale-100' 
+                    : 'opacity-0 translate-y-8 scale-95'
+                }`}
+                style={{ transitionDelay: `${index * 150}ms` }}
               >
-                <ArtistCard {...artist} />
+                <ArtistCard 
+                  name={artist.name}
+                  specialty={artist.specialty}
+                  bio={artist.bio}
+                  image={artist.image}
+                  portfolioImages={artist.portfolioImages}
+                />
               </div>
             ))}
           </div>
         </div>
-        <style>{`
-          @keyframes fadeInDown {
-            from {
-              opacity: 0;
-              transform: translateY(-30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-          
-          @keyframes fadeInUp {
-            from {
-              opacity: 0;
-              transform: translateY(20px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-          
-          @keyframes fadeInScale {
-            from {
-              opacity: 0;
-              transform: translateY(30px) scale(0.95);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0) scale(1);
-            }
-          }
-        `}</style>
       </main>
       <Footer />
     </div>
